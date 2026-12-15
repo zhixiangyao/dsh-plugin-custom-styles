@@ -1,0 +1,97 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  # Required so `npm publish --provenance` can request a short-lived OIDC token
+  # and attach a signed provenance statement to the published package.
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out tag
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify tag matches package version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          pkg_version="$(node -p "require('./package.json').version")"
+          tag_version="${GITHUB_REF_NAME#v}"
+
+          if [ "$pkg_version" != "$tag_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${pkg_version}. Bump the version and retag."
+            exit 1
+          fi
+          echo "Releasing dsh-plugin-custom-styles@${pkg_version}"
+
+      - name: Run quality checks
+        run: pnpm fmt:check
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists; skipping."
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --verify-tag \
+              --generate-notes \
+              --title "$GITHUB_REF_NAME"
+          fi
+
+      # Trusted publishing authenticates through OIDC (`id-token: write` above),
+      # so no publish token is injected here. This setup-node step only pins the
+      # npm registry for the publish step; publishing uses the `npm` CLI directly.
+      - name: Set up Node.js for the npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Publish to npm
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version="$(node -p "require('./package.json').version")"
+          published="$(npm view "dsh-plugin-custom-styles@${version}" version 2>/dev/null || true)"
+
+          if [ -n "$published" ]; then
+            echo "dsh-plugin-custom-styles@${version} is already published; skipping."
+          else
+            npm publish --provenance --access public
+            echo "Published dsh-plugin-custom-styles@${version} to npm."
+          fi

@@ -46,6 +46,40 @@ The entry inserted by the plugin has id `custom-styles` and this config structur
 
 You normally do not need to edit the config file manually; saving in the settings page is enough.
 
+## Release
+
+Publishing is triggered by pushing a `v*` tag, which runs GitHub Actions (`.github/workflows/release.yml`): it verifies the tag matches the `package.json` version, runs `fmt:check`, creates a GitHub Release, and publishes to npm through npm Trusted publishing (OIDC) with no long-lived token configured.
+
+1. Update the version in `package.json`, for example from `0.1.0` to `0.1.1` (following semver).
+
+   ```json
+   {
+     "version": "0.1.1"
+   }
+   ```
+
+2. Commit the version change:
+
+   ```bash
+   git add package.json
+   git commit -m "chore(release): v0.1.1"
+   ```
+
+3. Create a tag `vX.Y.Z` matching the version:
+
+   ```bash
+   git tag v0.1.1
+   ```
+
+4. Push the commit and tag:
+
+   ```bash
+   git push
+   git push origin v0.1.1
+   ```
+
+After the tag is pushed, GitHub Actions runs automatically and publishes to npm. Before the first release, configure a Trusted Publisher in the npmjs.com package settings (GitHub Actions, repository `zhixiangyao/dsh-plugin-custom-styles`, workflow file `release.yml`).
+
 ## Development files
 
 - `index.js`: Host side, declares the `css` volatile config.

@@ -46,6 +46,40 @@
 
 通常不需要手动编辑配置文件; 在设置页面中保存即可.
 
+## 发布
+
+发布通过推送 `v*` 标签触发 GitHub Actions (`.github/workflows/release.yml`) 完成: 校验标签与 `package.json` 版本一致, 执行 `fmt:check`, 创建 GitHub Release, 并通过 npm Trusted publishing (OIDC) 发布到 npm, 无需配置长期 token.
+
+1. 修改 `package.json` 中的版本号, 例如从 `0.1.0` 改为 `0.1.1` (遵循 semver) .
+
+   ```json
+   {
+     "version": "0.1.1"
+   }
+   ```
+
+2. 提交版本号改动:
+
+   ```bash
+   git add package.json
+   git commit -m "chore(release): v0.1.1"
+   ```
+
+3. 创建与版本号对应的标签 `vX.Y.Z`:
+
+   ```bash
+   git tag v0.1.1
+   ```
+
+4. 推送提交和标签:
+
+   ```bash
+   git push
+   git push origin v0.1.1
+   ```
+
+推送标签后, GitHub Actions 会自动运行并发布到 npm. 首次发布前, 需要在 npmjs.com 的包设置中添加 Trusted Publisher (GitHub Actions, 仓库 `zhixiangyao/dsh-plugin-custom-styles`, 工作流文件 `release.yml`) .
+
 ## 开发文件
 
 - `index.js`: Host 端, 声明 `css` volatile 配置.
