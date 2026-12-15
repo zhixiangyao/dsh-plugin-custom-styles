@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Custom Styles",
+    "description": "Restyle the DSH web interface with your own CSS. Open Settings => Custom Styles, type or paste rules to preview them live, then Save to store them in this profile so they remain after reloads. Clearing the editor and saving removes the styles."
+  }
+}

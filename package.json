@@ -1,0 +1,70 @@
+{
+  "name": "dsh-plugin-custom-styles",
+  "version": "0.1.0",
+  "description": "Adds persistent custom CSS to the DeepSeek Harness web interface, with a live-preview editor in Settings.",
+  "keywords": [
+    "Custom CSS",
+    "Custom Styles",
+    "Deepseek Harness",
+    "dsh",
+    "插件",
+    "自定义 CSS",
+    "自定义样式"
+  ],
+  "homepage": "https://github.com/zhixiangyao/dsh-plugin-custom-styles#readme",
+  "bugs": {
+    "url": "https://github.com/zhixiangyao/dsh-plugin-custom-styles/issues"
+  },
+  "license": "MIT",
+  "author": "zhixiangyao",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhixiangyao/dsh-plugin-custom-styles.git"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README-en.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.82.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.20.0"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
