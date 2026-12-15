@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-custom-styles",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Adds persistent custom CSS to the DeepSeek Harness web interface, with a live-preview editor in Settings.",
   "keywords": [
     "Custom CSS",
