@@ -43,16 +43,36 @@
   "scripts": {
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "check": "node --check index.js && node --check client.js"
+    "check": "node --check index.js && node --check client.js",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
+    "lint-staged": "lint-staged",
+    "prepare": "simple-git-hooks"
   },
   "devDependencies": {
-    "oxfmt": "^0.82.0"
+    "lint-staged": "17.7.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "simple-git-hooks": "2.14.0"
   },
   "peerDependencies": {
     "@deepseek-ai/schemastery": "~3.20.0"
   },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged && pnpm check"
+  },
+  "lint-staged": {
+    "**/*.{js,cjs,mjs,jsx,ts,mts,tsx}": [
+      "oxlint"
+    ],
+    "**/*.{js,cjs,mjs,jsx,ts,mts,tsx,html,md,json,css}": [
+      "oxfmt --check"
+    ]
+  },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.2",
+    "node": ">=26.15.0",
+    "pnpm": ">=12.29.0"
   },
   "packageManager": "pnpm@12.29.0",
   "dsh": {

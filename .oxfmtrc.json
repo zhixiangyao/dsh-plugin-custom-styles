@@ -12,5 +12,5 @@
   "endOfLine": "lf",
   "insertFinalNewline": true,
   "sortPackageJson": true,
-  "ignorePatterns": ["pnpm-lock.yaml"]
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "pnpm-lock.yaml"]
 }
