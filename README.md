@@ -14,6 +14,14 @@
 [![pnpm](https://img.shields.io/github/package-json/packageManager/zhixiangyao/dsh-plugin-custom-styles)](https://pnpm.io/)
 [![License: MIT](https://img.shields.io/github/license/zhixiangyao/dsh-plugin-custom-styles)](https://github.com/zhixiangyao/dsh-plugin-custom-styles)
 
+## 截图
+
+### 设置中的自定义样式
+
+<p align="center">
+  <img src="screenshots/zh/settings.png" alt="设置中的自定义样式" width="100%">
+</p>
+
 ## 使用
 
 1. 打开左侧边栏的 **设置**, 选择 **自定义样式**.

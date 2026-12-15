@@ -14,6 +14,14 @@ Adds persistent custom CSS to the DeepSeek Harness (DSH) web interface.
 [![pnpm](https://img.shields.io/github/package-json/packageManager/zhixiangyao/dsh-plugin-custom-styles)](https://pnpm.io/)
 [![License: MIT](https://img.shields.io/github/license/zhixiangyao/dsh-plugin-custom-styles)](https://github.com/zhixiangyao/dsh-plugin-custom-styles)
 
+## Screenshots
+
+### Custom Styles in Settings
+
+<p align="center">
+  <img src="screenshots/en/settings.png" alt="Custom Styles in Settings" width="100%">
+</p>
+
 ## Usage
 
 1. Open **Settings** in the left sidebar and select **Custom Styles**.
