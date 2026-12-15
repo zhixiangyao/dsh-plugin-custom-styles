@@ -2,9 +2,17 @@
   <a href="README.md">中文</a> | <strong>English</strong>
 </p>
 
-# Custom Styles
+# dsh-plugin-custom-styles (dsh Custom Styles Plugin)
 
 Adds persistent custom CSS to the DeepSeek Harness (DSH) web interface.
+
+[![npm version](https://img.shields.io/npm/v/dsh-plugin-custom-styles)](https://www.npmjs.com/package/dsh-plugin-custom-styles)
+[![Downloads per Month](https://img.shields.io/npm/dm/dsh-plugin-custom-styles)](https://npm-stat.com/charts.html?package=dsh-plugin-custom-styles)
+[![Downloads per Year](https://img.shields.io/npm/dy/dsh-plugin-custom-styles)](https://npm-stat.com/charts.html?package=dsh-plugin-custom-styles)
+[![GitHub stars](https://img.shields.io/github/stars/zhixiangyao/dsh-plugin-custom-styles)](https://github.com/zhixiangyao/dsh-plugin-custom-styles)
+[![Node.js](https://img.shields.io/node/v/dsh-plugin-custom-styles)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/github/package-json/packageManager/zhixiangyao/dsh-plugin-custom-styles)](https://pnpm.io/)
+[![License: MIT](https://img.shields.io/github/license/zhixiangyao/dsh-plugin-custom-styles)](https://github.com/zhixiangyao/dsh-plugin-custom-styles)
 
 ## Usage
 
