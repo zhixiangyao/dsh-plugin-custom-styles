@@ -78,7 +78,7 @@ Publishing is triggered by pushing a `v*` tag, which runs GitHub Actions (`.gith
    git push origin v0.1.1
    ```
 
-After the tag is pushed, GitHub Actions runs automatically and publishes to npm. Before the first release, configure a Trusted Publisher in the npmjs.com package settings (GitHub Actions, repository `zhixiangyao/dsh-plugin-custom-styles`, workflow file `release.yml`).
+After the tag is pushed, GitHub Actions runs automatically and publishes to npm. If publishing fails, you can manually trigger the `Release` workflow from the Actions page and enter the same tag to retry. Before the first release, configure a Trusted Publisher in the npmjs.com package settings (GitHub Actions, repository `zhixiangyao/dsh-plugin-custom-styles`, workflow file `release.yml`).
 
 ## Development files
 

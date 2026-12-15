@@ -78,7 +78,7 @@
    git push origin v0.1.1
    ```
 
-推送标签后, GitHub Actions 会自动运行并发布到 npm. 首次发布前, 需要在 npmjs.com 的包设置中添加 Trusted Publisher (GitHub Actions, 仓库 `zhixiangyao/dsh-plugin-custom-styles`, 工作流文件 `release.yml`) .
+推送标签后, GitHub Actions 会自动运行并发布到 npm. 如果发布失败, 可以在 Actions 页面手动触发 `Release` 工作流, 输入相同的 tag 重试. 首次发布前, 需要在 npmjs.com 的包设置中添加 Trusted Publisher (GitHub Actions, 仓库 `zhixiangyao/dsh-plugin-custom-styles`, 工作流文件 `release.yml`) .
 
 ## 开发文件
 

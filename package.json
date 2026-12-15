@@ -42,7 +42,8 @@
   },
   "scripts": {
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "check": "node --check index.js && node --check client.js"
   },
   "devDependencies": {
     "oxfmt": "^0.82.0"
