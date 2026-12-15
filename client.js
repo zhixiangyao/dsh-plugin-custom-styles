@@ -299,6 +299,8 @@ window.__ModuleLoader__.load({
       }
       return {
         set(owner, css) {
+          const latest = [...values].at(-1)
+          if (latest && latest[0] === owner && latest[1] === css) return
           values.delete(owner)
           values.set(owner, css)
           emit()
@@ -394,10 +396,18 @@ window.__ModuleLoader__.load({
       const [saving, setSaving] = useState(false)
       const [failed, setFailed] = useState(false)
       const savedRef = useRef(saved)
+      const mountedRef = useRef(true)
       const titleId = `${uid}-title`
       const editorId = `${uid}-editor`
       const hintId = `${uid}-hint`
       const publishedCss = typeof published === 'string' ? published : ''
+
+      useEffect(() => {
+        mountedRef.current = true
+        return () => {
+          mountedRef.current = false
+        }
+      }, [])
 
       // Adopt a newly saved value without clobbering a dirty local draft.
       useLayoutEffect(() => {
@@ -451,19 +461,19 @@ window.__ModuleLoader__.load({
         setFailed(false)
         try {
           const accepted = await write(draft)
-          if (!accepted) setFailed(true)
+          if (!accepted && mountedRef.current) setFailed(true)
         } catch (_error) {
-          setFailed(true)
+          if (mountedRef.current) setFailed(true)
         } finally {
-          setSaving(false)
+          if (mountedRef.current) setSaving(false)
         }
       }, [dirty, saving, config.status, config.writable, write, draft])
 
       const onKeyDown = useCallback(
         (event) => {
           if (event.key.toLowerCase() !== 's' || !(event.ctrlKey || event.metaKey)) return
-          if (!dirty || saving || config.status !== 'ready' || !config.writable) return
           event.preventDefault()
+          if (!dirty || saving || config.status !== 'ready' || !config.writable) return
           void save()
         },
         [dirty, saving, config.status, config.writable, save],
@@ -517,8 +527,8 @@ window.__ModuleLoader__.load({
               'span',
               {
                 className: `${C.status} ${TONE_CLASS[tone]}`,
-                role: 'status',
-                'aria-live': 'polite',
+                role: tone === 'error' ? 'alert' : 'status',
+                'aria-live': tone === 'error' ? 'assertive' : 'polite',
               },
               h('span', { className: C.dot, 'aria-hidden': true }),
               t(statusKey),
