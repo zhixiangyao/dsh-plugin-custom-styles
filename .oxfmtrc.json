@@ -11,5 +11,6 @@
   "bracketSpacing": true,
   "endOfLine": "lf",
   "insertFinalNewline": true,
-  "sortPackageJson": true
+  "sortPackageJson": true,
+  "ignorePatterns": ["pnpm-lock.yaml"]
 }
