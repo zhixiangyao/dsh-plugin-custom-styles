@@ -13,4 +13,6 @@ export const Config = z.object({
   css: z.string().default('').volatile(),
 })
 
+// The Host half has no runtime behavior; `apply` is still required by the
+// bundle contract so the Host can load this entry and merge `Config`.
 export function apply() {}

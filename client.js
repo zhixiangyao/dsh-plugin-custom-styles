@@ -18,6 +18,8 @@ window.__ModuleLoader__.load({
     const NS = 'customCss'
     const ENTRY_ID = 'custom-styles'
 
+    // Keep the display name and description in sync with locale/en.json and
+    // locale/zh.json, which are read separately by the plugin manager.
     const en = {
       nav: 'Custom Styles',
       title: 'Custom Styles',
@@ -43,21 +45,21 @@ window.__ModuleLoader__.load({
       nav: '自定义样式',
       title: '自定义样式',
       intro:
-        '为 DeepSeek Harness 网页添加自定义样式. 规则会实时预览; 点击保存后写入当前配置档案, 并在每次加载页面时生效. ',
+        '为 DeepSeek Harness 网页添加自定义样式. 规则会实时预览; 点击保存后写入当前配置档案, 并在每次加载页面时生效.',
       editorLabel: 'CSS 规则',
       placeholder: '/* 例如: 修改品牌色 */\n:root {\n  --dsw-alias-brand-primary: #6c5ce7;\n}',
       loading: '正在加载已保存的 CSS…',
-      unavailable: '当前配置档案未提供自定义样式设置, 编辑器不可用. ',
-      readOnly: '当前配置档案的设置为只读. 可以查看已保存的 CSS, 但无法保存修改. ',
+      unavailable: '当前配置档案未提供自定义样式设置, 编辑器不可用.',
+      readOnly: '当前配置档案的设置为只读. 可以查看已保存的 CSS, 但无法保存修改.',
       empty: '尚未保存 CSS',
       saved: '已保存',
       dirty: '有未保存的修改 · 正在预览',
       savingStatus: '正在保存…',
-      saveFailed: '保存失败, 请检查连接后重试. ',
+      saveFailed: '保存失败, 请检查连接后重试.',
       save: '保存',
       savingButton: '保存中…',
       discard: '放弃修改',
-      hint: '修改会立即预览. 编辑时按 Ctrl/⌘ + S 保存; 离开此页面会丢弃未保存的修改. ',
+      hint: '修改会立即预览. 编辑时按 Ctrl/⌘ + S 保存; 离开此页面会丢弃未保存的修改.',
     }
 
     /** Fixed chrome for the editor; all color values resolve from host theme tokens. */
