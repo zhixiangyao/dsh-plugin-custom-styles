@@ -464,7 +464,7 @@ window.__ModuleLoader__.load({
         try {
           const accepted = await write(draft)
           if (!accepted && mountedRef.current) setFailed(true)
-        } catch (_error) {
+        } catch {
           if (mountedRef.current) setFailed(true)
         } finally {
           if (mountedRef.current) setSaving(false)
