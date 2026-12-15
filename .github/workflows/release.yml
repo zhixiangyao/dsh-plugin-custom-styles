@@ -72,6 +72,7 @@ jobs:
       - name: Run quality checks
         run: |
           pnpm fmt:check
+          pnpm lint:check
           pnpm check
 
       # Trusted publishing authenticates through OIDC (`id-token: write` above),
